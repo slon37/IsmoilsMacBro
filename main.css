@@ -1,0 +1,584 @@
+/* Umumiy sozlamalar (Apple minimalist uslubi) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+}
+
+/* Yuqori menyu (Navbar) */
+.navbar {
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 10%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .logo {
+    color: #f5f5f7;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.navbar nav a {
+    color: #f5f5f7;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    opacity: 1;
+}
+
+/* Asosiy qism container */
+.container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 40px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: #86868b;
+    margin-bottom: 40px;
+}
+
+/* Grid bloklar tartibi */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* Qurilma kartochkasi (Card) */
+.card {
+    background-color: #ffffff;
+    border-radius: 18px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Rasmlar o'lchamini to'g'rilash */
+.img-box {
+    /* width: 100%; */
+    height: 180px;
+    grid: 100px 100px;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.img-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    /* Rasmni buzmasdan o'lchamga moslaydi */
+}
+
+.card h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.specs {
+    font-size: 14px;
+    color: #515154;
+    text-align: center;
+    line-height: 1.4;
+    flex-grow: 1;
+    margin-bottom: 20px;
+}
+
+/* Tugma (Button) */
+.btn {
+    background-color: #000;
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: #0077ed;
+}
+
+/* Yangi mahsulot nishoni (Badge) */
+.badge {
+    position: absolute;
+    top: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+}
+
+.badge.yellow {
+    background-color: #ffe600;
+    color: #000;
+}
+
+/* Faqat Mac kartalarining joylashuvi - Tepasiga mutloq tegmaydi */
+.grid-container.mac-exact-layout {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    /* Aniq 3 tadan 2 qator qiladi */
+    gap: 20px !important;
+}
+
+/* Rasmlarni siz aytgan o'lchamda (180px) chiroyli markazlash */
+.mac-exact-layout .img-box {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    height: 180px !important;
+    /* Sizning asl balandlik o'lchamingiz */
+}
+
+.mac-exact-layout .img-box img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+}
+
+.box {
+    font-size: 26px;
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+/* Faqat iPad bo'limi joylashuvi - Tepasiga umuman tegmaydi */
+.grid-container.ipad-layout {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    /* Aniq 1 qatorda 4 ta karta */
+    gap: 20px !important;
+}
+
+/* Rasmlarni siz yozgan o'lchamda (180px) chiroyli markazlash */
+.ipad-layout .img-box {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    height: 180px !important;
+    /* Sizning asl o'lchamingiz */
+}
+
+.ipad-layout .img-box img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+}
+
+/* Mobil ekranlarda kartalar siqilib ketmasligi uchun chiroyli moslashuv */
+@media (max-width: 1024px) {
+    .grid-container.ipad-layout {
+        grid-template-columns: repeat(2, 1fr) !important;
+        /* Planshetlarda 2 tadan 2 qator */
+    }
+}
+
+@media (max-width: 600px) {
+    .grid-container.ipad-layout {
+        grid-template-columns: 1fr !important;
+        /* Telefonlarda 1 tadan */
+    }
+}
+
+/* Faqat Apple Watch bo'limi joylashuvi - Tepasiga umuman tegmaydi */
+.grid-container.watch-layout {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    /* Aniq 1 qatorda 4 ta soat */
+    gap: 20px !important;
+}
+
+/* Rasmlarni siz yozgan o'lchamda (180px) chiroyli markazlash */
+.watch-layout .img-box {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    height: 180px !important;
+    /* Sizning asl o'lchamingiz */
+}
+
+.watch-layout .img-box img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+}
+
+/* Mobil ekranlarda soat kartalari siqilib ketmasligi uchun moslashuv */
+@media (max-width: 1024px) {
+    .grid-container.watch-layout {
+        grid-template-columns: repeat(2, 1fr) !important;
+        /* Planshetlarda 2 tadan 2 qator */
+    }
+}
+
+@media (max-width: 600px) {
+    .grid-container.watch-layout {
+        grid-template-columns: 1fr !important;
+        /* Telefonlarda 1 tadan */
+    }
+}
+
+/* Faqat Aksessuarlar bo'limi joylashuvi - Tepasiga umuman tegmaydi */
+.grid-container.accessories-layout {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    /* Aniq 1 qatorda 4 tadan joy ajratadi (8 ta karta 2 qator bo'ladi) */
+    gap: 20px !important;
+}
+
+/* Rasmlarni siz yozgan o'lchamda (180px) chiroyli markazlash */
+.accessories-layout .img-box {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    height: 180px !important;
+    /* Sizning asl o'lchamingiz */
+}
+
+.accessories-layout .img-box img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+}
+
+/* Mobil va planshet ekranlari uchun chiroyli moslashuv */
+@media (max-width: 1024px) {
+    .grid-container.accessories-layout {
+        grid-template-columns: repeat(2, 1fr) !important;
+        /* Planshetlarda 2 tadan 4 qator */
+    }
+}
+
+@media (max-width: 600px) {
+    .grid-container.accessories-layout {
+        grid-template-columns: 1fr !important;
+        /* Telefonlarda 1 tadan 8 qator */
+    }
+}
+
+.contact-section {
+    padding: 80px 0;
+    background-color: #ffffff;
+    /* Цвет фона гармонирует с секцией "Men haqimda" */
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.contact-header h2 {
+    font-size: 36px;
+    color: #000;
+    /* Ваш фирменный голубой цвет */
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.contact-header p {
+    font-size: 15px;
+    color: #000;
+    /* Красный акцент как на макете */
+    font-weight: 500;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+/* Левая колонка - Карточки контактов */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    /* Glassmorphism эффект под ваш стиль */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 24px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.info-item:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: black
+}
+
+.icon-box {
+    width: 52px;
+    height: 52px;
+    background-color: #000;
+    /* Голубой фон иконок */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 15px white;
+    flex-shrink: 0;
+}
+
+.icon-box svg {
+    width: 24px;
+    height: 24px;
+    fill: #ffffff;
+}
+
+.info-text h3 {
+    font-size: 18px;
+    color: #000;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.info-text p,
+.info-text a {
+    font-size: 14px;
+    color: #000;
+    text-decoration: none;
+}
+
+.info-text a:hover {
+    color: #000;
+}
+
+/* Правая колонка - Форма отправки */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 18px 22px;
+    border: 1px solid black;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 15px;
+    font-size: 15px;
+    color: #ffffff;
+    outline: none;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #000;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #000;
+    background-color: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.06);
+}
+
+.form-group textarea {
+    resize: none;
+}
+
+/* Кнопка отправки */
+.submit-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 30px;
+    background-color: transparent;
+    color: #000;
+    border: 2px solid #000;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.submit-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: #ffffff;
+    transition: transform 0.3s ease;
+}
+
+.submit-btn:hover {
+    background-color: #ffffff;
+    color: #000;
+}
+
+.submit-btn:hover svg {
+    fill: #000;
+    transform: translateX(4px) rotate(-10deg);
+}
+
+/* Адаптивность для мобильных телефонов */
+@media (max-width: 992px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   CHYROYLI VA MOSLASHUVCHAN FOOTER STULLARI
+   ========================================================================== */
+.main-footer {
+    background-color: #000;
+    /* "Men haqimda" bo'limi foni bilan bir xil simmetriyada */
+    padding: 30px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    /* Nozik yuqori chegara */
+    width: 100%;
+    margin-top: 20px;
+}
+
+.footer-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Chap ustun: Mualliflik huquqi matni */
+.footer-left p {
+    font-size: 15px;
+    color: #ced4da;
+    /* Sizning loyihangizdagi skill-desc matn rangi bilan bir xil */
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.footer-left a {
+    color: #ffe600;
+    /* IsmoilDev asosiy yorqin ko'k rangi */
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.footer-left a:hover {
+    text-decoration: underline;
+    text-shadow: 0 0 10px rgba(57, 162, 219, 0.5);
+}
+
+/* O'ng ustun: Shishasimon ijtimoiy tarmoqlar ro'yxati */
+.social-links {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+.social-links li {
+    list-style: none;
+}
+
+.social-links a {
+    width: 42px;
+    height: 42px;
+    background: rgba(255, 255, 255, 0.05);
+    /* Glassmorphism ko'rinish */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.social-links a svg {
+    width: 20px;
+    height: 20px;
+    fill: #ced4da;
+    /* Ikonkalarning boshlang'ich och kulrang holati */
+    transition: fill 0.3s ease;
+}
+
+/* Tugmalarga sichqoncha kelgandagi neonli hover effekt */
+.social-links a:hover {
+    background-color: #ffe600;
+    /* Asosiy ko'k rangga bo'yaladi */
+    border-color: #000;
+    transform: translateY(-6px);
+    /* Loyihadagi kirish tugmasiga o'xshash zamonaviy soya */
+    box-shadow:
+        0 5px 0 -1px #ffffff,
+        0 10px 15px -3px rgba(57, 162, 219, 0.5);
+}
+
+.social-links a:hover svg {
+    fill: #ffffff;
+    /* Ikonka rangi oq rangga o'tadi */
+}
+
+/* Mobil qurilmalar uchun moslashuvchanlik (Responsive) */
+@media (max-width: 768px) {
+    .footer-navbar {
+        flex-direction: column;
+        /* Elementlar markazda ustma-ust tushadi */
+        gap: 25px;
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+}
